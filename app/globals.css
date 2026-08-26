@@ -17,3 +17,20 @@
 ::-webkit-scrollbar {
   display: none;
 }
+
+/* Completely hide Next.js Dev Indicator floating icon */
+next-route-announcer,
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+#next-dev-indicator,
+div[class*="nextjs-dev-indicator"],
+div[class*="next-dev-indicator"],
+[data-next-dev-indicator],
+button[aria-label*="Next.js"],
+button[title*="Next.js"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+

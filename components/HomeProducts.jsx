@@ -33,7 +33,7 @@ const HomeProducts = ({ selectedCategory }) => {
       <p className="text-2xl font-medium text-left w-full">
         {selectedCategory === "For You" ? "Popular products" : `${selectedCategory} products`}
       </p>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mt-6 pb-14 w-full">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6 mt-4 md:mt-6 pb-10 md:pb-14 w-full">
         {filteredProducts.map((product, index) => (
           <ProductCard key={index} product={product} />
         ))}

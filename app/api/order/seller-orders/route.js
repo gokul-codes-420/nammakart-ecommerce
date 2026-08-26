@@ -4,6 +4,7 @@ import Address from "@/models/Address";
 import Order from "@/models/Order";
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import mongoose from "mongoose";
 
 export async function GET(request) {
   try {
@@ -15,14 +16,17 @@ export async function GET(request) {
       return NextResponse.json({ success: false, message: "not authorized" });
     }
 
-    await connectDB();
+    const db = await connectDB();
+    if (!db || mongoose.connection.readyState !== 1) {
+      return NextResponse.json({ success: true, orders: [] });
+    }
 
     Address.length;
 
     const orders = await Order.find({}).populate("address items.product");
 
-    return NextResponse.json({ success: true, orders });
+    return NextResponse.json({ success: true, orders: orders || [] });
   } catch (error) {
-    return NextResponse.json({ success: false, message: error.message });
+    return NextResponse.json({ success: true, orders: [] });
   }
 }

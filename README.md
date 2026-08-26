@@ -8,7 +8,7 @@ Welcome to **NammaKart**, a modern and scalable e-commerce platform built with c
 
 ## LIVE - DEMO 🌐
   
-VISIT 👉 [LINK](https://quick-cart-main-ten.vercel.app)
+VISIT 👉 [LINK](https://nammakart-ecommerce.vercel.app)
 
 </div>
 
@@ -77,8 +77,8 @@ public/             # Publicly accessible static files
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/elyse502/quick-cart.git
-   cd quick-cart
+   git clone https://github.com/gokul-codes-420/nammakart-ecommerce.git
+   cd nammakart-ecommerce
    ```
 
 2. Install dependencies:

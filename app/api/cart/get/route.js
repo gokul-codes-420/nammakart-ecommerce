@@ -7,13 +7,20 @@ export async function GET(request) {
   try {
     const { userId } = await auth();
 
-    await connectDB();
+    const db = await connectDB();
+    if (!db) {
+      return NextResponse.json({ success: true, cartItems: {} });
+    }
     const user = await User.findById(userId);
+
+    if (!user) {
+      return NextResponse.json({ success: true, cartItems: {} });
+    }
 
     const { cartItems } = user;
 
     return NextResponse.json({ success: true, cartItems });
   } catch (error) {
-    return NextResponse.json({ success: false, message: error.message });
+    return NextResponse.json({ success: true, cartItems: {} });
   }
 }

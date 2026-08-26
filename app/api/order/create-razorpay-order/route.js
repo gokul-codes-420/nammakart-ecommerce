@@ -1,7 +1,6 @@
 import Razorpay from "razorpay";
 import { getAuth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
-import connectDB from "@/config/db";
 
 export async function POST(req) {
   try {
@@ -17,16 +16,29 @@ export async function POST(req) {
       return NextResponse.json({ success: false, message: "Amount is required" }, { status: 400 });
     }
 
+    // Ensure amount is an integer and valid (paise conversion)
+    const parsedAmount = Math.round(Number(amount));
+
+    // Use RAZORPAY_KEY_ID (server-side) as the primary key - no NEXT_PUBLIC needed on backend
+    const keyId = process.env.RAZORPAY_KEY_ID 
+      || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID 
+      || "";
+    const keySecret = process.env.RAZORPAY_KEY_SECRET || "";
+
+    if (!keyId || !keySecret) {
+      console.error("Razorpay keys missing! keyId:", keyId ? "SET" : "MISSING", "keySecret:", keySecret ? "SET" : "MISSING");
+      return NextResponse.json({ success: false, message: "Payment gateway not configured" }, { status: 500 });
+    }
+
     // Initialize razorpay instance
-    // You MUST add these keys to your .env.local file
     const razorpay = new Razorpay({
-      key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_dummykey",
-      key_secret: process.env.RAZORPAY_KEY_SECRET || "dummysecret",
+      key_id: keyId,
+      key_secret: keySecret,
     });
 
     // Create an order in Razorpay
     const options = {
-      amount: amount * 100, // Razorpay works in paise (multiply by 100)
+      amount: parsedAmount * 100, // Razorpay works in paise (multiply by 100)
       currency: "INR",
       receipt: `receipt_order_${Date.now()}`,
     };
@@ -38,9 +50,12 @@ export async function POST(req) {
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
+      // Return key_id so frontend uses the EXACT same key (prevents test/live mode mismatch)
+      keyId: keyId,
     });
   } catch (error) {
     console.error("Error creating Razorpay order:", error);
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    const errorMsg = error?.error?.description || error.message || "Razorpay initialization failed";
+    return NextResponse.json({ success: false, message: errorMsg }, { status: 500 });
   }
 }

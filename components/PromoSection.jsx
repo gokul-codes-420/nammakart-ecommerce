@@ -6,25 +6,25 @@ const PromoSection = () => {
       id: 1,
       name: "Grab Big Discounts!",
       offer: "Min.40% Off",
-      image: "https://imgs.search.brave.com/ENDXZB1xNGh97nta02i1PN51AaeunKjjq9XEAW1_ftU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jdWx0/c3RvcmUuY29tL2Nk/bi9zaG9wL2ZpbGVz/L0R6VkFpeDh3eTFK/VWtMbU0yaEtNSzRj/US5qcGc_Y3JvcD1y/ZWdpb24mY3JvcF9o/ZWlnaHQ9MzAwMCZj/cm9wX2xlZnQ9NSZj/cm9wX3RvcD0wJmNy/b3Bfd2lkdGg9MjI0/MCZ2PTE3MjYyMDg0/Njgmd2lkdGg9MjI1/MA",
+      image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=600&auto=format&fit=crop",
     },
     {
       id: 2,
       name: "Best Deal Ever",
       offer: "From ₹299",
-      image: "https://imgs.search.brave.com/wcT5cOYTCDqx8idMOKEkllQ67y4S--54RzcUtIQd0Iw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5sYW5kbWFya3No/b3BzLmluL2Nkbi1j/Z2kvaW1hZ2UvaD03/Mzksdz00OTkscT04/NSxmaXQ9Y292ZXIv/bWF4LW5ldy8xMDAw/MDEzOTYzODUzLUJs/YWNrLUJMQUNLLTEw/MDAwMTM5NjM4NTNf/MDEtMjEwMC5qcGc",
+      image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop",
     },
     {
       id: 3,
       name: "Comraded Tee, Round Neck...",
       offer: "Under ₹399",
-      image: "https://imgs.search.brave.com/_Je9OJNBnJPgtRbUGcBi3xgsRI25_9nkEYn8x6e_xvM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bGF2aWV3b3JsZC5j/b20vY2RuL3Nob3Av/ZmlsZXMvQlBHRTE1/NzQyODVNM18yXzQ2/YzE3OWI0LWE2ZDkt/NGVkMy04OWFlLTQ1/OWI5NjFjMDZkYi5q/cGc_dj0xNzU2NTA3/MzIzJndpZHRoPTE1/MDA",
+      image: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?q=80&w=600&auto=format&fit=crop",
     },
     {
       id: 4,
       name: "Milton, Cello & more",
       offer: "From ₹129",
-      image: "https://imgs.search.brave.com/bffup6OR5XM9IjqNyr0-ztBWFAmje8ZO7DfHNVkOP6c/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMubXludGFzc2V0/cy5jb20vZHByXzIs/cV82MCx3XzIxMCxj/X2xpbWl0LGZsX3By/b2dyZXNzaXZlL2Fz/c2V0cy9pbWFnZXMv/MjAyNi9NQVJDSC8x/Ni9RQWYwazZVbV9h/OTgxMDY2ZTlhNWQ0/YTRkOTFiZWE0ZTE1/YzRlNzJhMy5qcGc",
+      image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=600&auto=format&fit=crop",
     }
   ];
 
@@ -93,20 +93,20 @@ const PromoSection = () => {
 
         <h3 className="text-white text-xl md:text-2xl font-bold mb-4 ml-2">Popular nearby</h3>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 items-stretch">
           {nearbyProducts.map((product) => (
-            <div key={product.id} className="bg-white rounded-xl overflow-hidden shadow flex flex-col hover:shadow-lg transition cursor-pointer">
-              {/* Image Container */}
-              <div className="w-full aspect-[4/3] bg-gray-50 flex items-center justify-center p-4">
+            <div key={product.id} className="bg-white rounded-xl overflow-hidden shadow flex flex-col hover:shadow-lg transition cursor-pointer h-full">
+              {/* Image Container with fixed uniform height & width */}
+              <div className="w-full h-48 md:h-56 bg-gray-100 overflow-hidden relative">
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="w-full h-full object-contain mix-blend-multiply"
+                  className="w-full h-full object-cover transform hover:scale-105 transition duration-300"
                 />
               </div>
               {/* Product Info */}
               <div className="p-3 md:p-4 bg-white flex flex-col justify-between flex-grow">
-                <p className="text-sm text-gray-800 line-clamp-1 mb-1">{product.name}</p>
+                <p className="text-sm text-gray-800 font-medium line-clamp-1 mb-1">{product.name}</p>
                 <p className="font-bold text-black text-sm md:text-base">{product.offer}</p>
               </div>
             </div>

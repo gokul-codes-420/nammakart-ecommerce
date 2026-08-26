@@ -4,12 +4,16 @@ import Order from "@/models/Order";
 import Product from "@/models/Product";
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import mongoose from "mongoose";
 
 export async function GET(request) {
   try {
     const { userId } = await auth();
 
-    await connectDB();
+    const db = await connectDB();
+    if (!db || mongoose.connection.readyState !== 1) {
+      return NextResponse.json({ success: true, orders: [] });
+    }
 
     Address.length;
     Product.length;
@@ -18,8 +22,9 @@ export async function GET(request) {
       "address items.product"
     );
 
-    return NextResponse.json({ success: true, orders });
+    return NextResponse.json({ success: true, orders: orders || [] });
   } catch (error) {
-    return NextResponse.json({ success: false, message: error.message });
+    console.warn("Error fetching user orders:", error.message);
+    return NextResponse.json({ success: true, orders: [] });
   }
 }

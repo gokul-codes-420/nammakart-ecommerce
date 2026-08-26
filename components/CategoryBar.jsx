@@ -162,7 +162,7 @@ const categories = [
 const CategoryBar = ({ selectedCategory, setSelectedCategory }) => {
   return (
     <div className="w-full bg-white border-b border-gray-200">
-      <div className="flex items-center justify-start gap-3 sm:gap-6 px-4 overflow-x-auto no-scrollbar pt-3">
+      <div className="flex items-center justify-start gap-2 sm:gap-6 px-2 sm:px-4 overflow-x-auto no-scrollbar pt-2.5 sm:pt-3 touch-pan-x">
         {categories.map((category) => {
           const isSelected = selectedCategory === category.name || (!selectedCategory && category.name === "For You");
           
@@ -170,10 +170,10 @@ const CategoryBar = ({ selectedCategory, setSelectedCategory }) => {
             <div
               key={category.name}
               onClick={() => setSelectedCategory(category.name)}
-              className="flex flex-col items-center cursor-pointer group min-w-[72px] sm:min-w-[80px] relative pb-2.5"
+              className="flex flex-col items-center cursor-pointer group min-w-[64px] sm:min-w-[80px] relative pb-2 sm:pb-2.5"
             >
               <div
-                className={`w-14 h-14 rounded-[18px] flex items-center justify-center transition-all duration-300 ${
+                className={`w-12 h-12 sm:w-14 sm:h-14 rounded-[16px] sm:rounded-[18px] flex items-center justify-center transition-all duration-300 ${
                   isSelected
                     ? "bg-[#e5f0ff]"
                     : "bg-transparent group-hover:bg-gray-50"
@@ -182,7 +182,7 @@ const CategoryBar = ({ selectedCategory, setSelectedCategory }) => {
                 <SvgIcon>{category.paths}</SvgIcon>
               </div>
               <span
-                className={`mt-1.5 text-[13px] tracking-tight whitespace-nowrap transition-colors duration-300 ${
+                className={`mt-1 text-[11px] sm:text-[13px] tracking-tight whitespace-nowrap transition-colors duration-300 ${
                   isSelected
                     ? "font-bold text-black"
                     : "font-medium text-gray-800"

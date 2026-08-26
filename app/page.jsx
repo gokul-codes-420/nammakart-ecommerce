@@ -11,6 +11,7 @@ import FeaturedProduct from "@/components/FeaturedProduct";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CategoryBar from "@/components/CategoryBar";
+import MobileBottomNav from "@/components/MobileBottomNav";
 
 const Home = () => {
   const [selectedCategory, setSelectedCategory] = useState("For You");
@@ -19,7 +20,7 @@ const Home = () => {
   return (
     <>
       <Navbar />
-      <div className="px-6 md:px-16 lg:px-32">
+      <div className="px-3 sm:px-6 md:px-16 lg:px-32 pb-20 md:pb-8">
         <CategoryBar
           selectedCategory={selectedCategory}
           setSelectedCategory={(cat) => {
@@ -36,6 +37,7 @@ const Home = () => {
         <NewsLetter />
       </div>
       <Footer />
+      <MobileBottomNav />
     </>
   );
 };

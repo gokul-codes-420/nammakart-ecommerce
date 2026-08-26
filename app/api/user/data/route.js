@@ -6,8 +6,14 @@ import { NextResponse } from "next/server";
 export async function GET(request) {
   try {
     const { userId } = await auth();
+    if (!userId) {
+      return NextResponse.json({ success: true, user: null });
+    }
 
-    await connectDB();
+    const db = await connectDB();
+    if (!db) {
+      return NextResponse.json({ success: true, user: null });
+    }
     let user = await User.findById(userId);
 
     if (!user) {
@@ -24,6 +30,6 @@ export async function GET(request) {
 
     return NextResponse.json({ success: true, user });
   } catch (error) {
-    return NextResponse.json({ success: false, message: error.message });
+    return NextResponse.json({ success: true, user: null });
   }
 }

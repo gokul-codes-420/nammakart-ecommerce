@@ -28,16 +28,36 @@ const OrderSummary = () => {
       const { data } = await axios.get("/api/user/get-address", {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (data.success) {
-        setUserAddresses(data.addresses);
-        if (data.addresses.length > 0) {
-          setSelectedAddress(data.addresses[0]);
-        }
-      } else {
-        toast.error(data.message);
+
+      let addresses = data.success ? data.addresses || [] : [];
+
+      const savedLocal = typeof window !== "undefined" ? localStorage.getItem("latestAddress") : null;
+      if (savedLocal) {
+        try {
+          const parsed = JSON.parse(savedLocal);
+          if (parsed && parsed.fullName) {
+            if (!addresses.some((a) => a._id === parsed._id)) {
+              addresses = [parsed, ...addresses];
+            }
+          }
+        } catch (e) {}
+      }
+
+      setUserAddresses(addresses);
+      if (addresses.length > 0) {
+        setSelectedAddress(addresses[0]);
       }
     } catch (error) {
-      toast.error(error.message);
+      const savedLocal = typeof window !== "undefined" ? localStorage.getItem("latestAddress") : null;
+      if (savedLocal) {
+        try {
+          const parsed = JSON.parse(savedLocal);
+          if (parsed && parsed.fullName) {
+            setUserAddresses([parsed]);
+            setSelectedAddress(parsed);
+          }
+        } catch (e) {}
+      }
     }
   };
 
@@ -59,7 +79,6 @@ const OrderSummary = () => {
       }
 
       if (!selectedAddress) {
-        // Fallback or validation
         toast.error("Please select a delivery address.");
         return;
       }
@@ -77,19 +96,35 @@ const OrderSummary = () => {
       );
 
       if (!orderData.success) {
-        toast.error("Failed to initialize payment");
+        toast.error(orderData.message || "Failed to initialize payment");
         setIsProcessing(false);
         return;
       }
 
-      // 2. Open Razorpay Checkout Modal
+      // 2. Open Razorpay Checkout Modal configured for UPI ID (VPA) entry
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_dummykey",
+        key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Namma Kart",
         description: "Order Payment",
         order_id: orderData.orderId,
+        config: {
+          display: {
+            blocks: {
+              upi: {
+                name: "Pay via UPI / VPA",
+                instruments: [
+                  {
+                    method: "upi",
+                    flows: ["vpa", "intent", "qr"]
+                  }
+                ]
+              }
+            },
+            sequence: ["block.upi"]
+          }
+        },
         handler: async function (response) {
           // 3. Verify Payment
           try {
@@ -122,7 +157,7 @@ const OrderSummary = () => {
         prefill: {
           name: user?.fullName || "User",
           email: user?.primaryEmailAddress?.emailAddress || "",
-          contact: "", // Add if user has phone number
+          contact: selectedAddress?.phoneNumber || "",
         },
         theme: {
           color: "#2563eb",
@@ -227,6 +262,8 @@ const OrderSummary = () => {
             </button>
           </div>
         </div>
+
+
 
         <hr className="border-gray-500/30 my-5" />
 
