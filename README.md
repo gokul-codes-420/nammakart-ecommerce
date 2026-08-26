@@ -8,7 +8,7 @@ Welcome to **NammaKart**, a modern and scalable e-commerce platform built with c
 
 ## LIVE - DEMO 🌐
   
-VISIT 👉 [LINK](https://quick-cart-main-ten.vercel.app)
+VISIT 👉 [LINK](https://nammakart-ecommerce.vercel.app)
 
 </div>
 
@@ -66,88 +66,6 @@ public/             # Publicly accessible static files
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-- Node.js (v18 or higher)
-- npm or yarn
-- MongoDB instance
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/elyse502/quick-cart.git
-   cd quick-cart
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Set up environment variables:
-
-   Create a `.env` file in the root directory and add the following:
-
-   ```env
-   MONGO_URI=your_mongodb_connection_string
-   CLOUDINARY_URL=your_cloudinary_url
-   CLERK_API_KEY=your_clerk_api_key
-   ```
-
-4. Run the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## 📜 Scripts
-
-- `npm run dev`: Start the development server.
-- `npm run build`: Build the application for production.
-- `npm run start`: Start the production server.
-- `npm run lint`: Run ESLint to check for code quality.
-
----
-
-## 🖼️ Screenshots
-### UI 👤
-![quict-cart_E-commerce](https://github.com/user-attachments/assets/fa321ce8-76ce-43f3-925e-6a48b693633d)
-
-<br /><br />
-
-### Seller Dashboard 💹
-![seller-dashboard](https://github.com/user-attachments/assets/163f186d-d464-44ca-a92b-1f93a5eb5668)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](https://github.com/elyse502/quick-cart/blob/main/LICENSE) file for details.
-
----
-
-## 🙌 Acknowledgments
-
-- [Next.js](https://nextjs.org)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Clerk](https://clerk.dev)
-- [Cloudinary](https://cloudinary.com)
-- [Inngest](https://www.inngest.com)
-
----
 
 <div align="center">
 Made with ❤️ by <b>NammaKart</b>
