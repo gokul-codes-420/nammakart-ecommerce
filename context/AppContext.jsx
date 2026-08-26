@@ -28,10 +28,10 @@ export const AppContextProvider = (props) => {
     try {
       const { data } = await axios.get("/api/product/list");
 
-      if (data.success) {
+      if (data.success && Array.isArray(data.products) && data.products.length > 0) {
         setProducts(data.products);
       } else {
-        console.warn("API returned error:", data.message);
+        console.warn("API returned empty products. Using default product showcase.");
         setProducts(productsDummyData);
       }
     } catch (error) {
