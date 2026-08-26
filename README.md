@@ -66,6 +66,7 @@ public/             # Publicly accessible static files
 
 ## 🚀 Getting Started
 
+<<<<<<< HEAD
 ### Prerequisites
 
 - Node.js (v18 or higher)
