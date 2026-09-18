@@ -1,5 +1,7 @@
 "use client";
 import { productsDummyData, userDummyData } from "@/assets/assets";
+import { allPromoProducts } from "@/assets/promoData";
+import { budgetProducts } from "@/assets/budgetData";
 import { useAuth, useUser } from "@clerk/nextjs";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -19,7 +21,8 @@ export const AppContextProvider = (props) => {
   const { user } = useUser();
   const { getToken } = useAuth();
 
-  const [products, setProducts] = useState(productsDummyData);
+  const initialProducts = [...productsDummyData, ...allPromoProducts, ...budgetProducts];
+  const [products, setProducts] = useState(initialProducts);
   const [userData, setUserData] = useState(false);
   const [isSeller, setIsSeller] = useState(false);
   const [cartItems, setCartItems] = useState({});
@@ -29,14 +32,19 @@ export const AppContextProvider = (props) => {
       const { data } = await axios.get("/api/product/list");
 
       if (data.success && Array.isArray(data.products) && data.products.length > 0) {
-        setProducts(data.products);
+        // Merge DB products with promo & budget products
+        const combined = [...data.products];
+        [...allPromoProducts, ...budgetProducts].forEach((p) => {
+          if (!combined.some((item) => item._id === p._id)) {
+            combined.push(p);
+          }
+        });
+        setProducts(combined);
       } else {
-        console.warn("API returned empty products. Using default product showcase.");
-        setProducts(productsDummyData);
+        setProducts(initialProducts);
       }
     } catch (error) {
-      console.warn("Failed to fetch products. Using dummy data.", error.message);
-      setProducts(productsDummyData);
+      setProducts(initialProducts);
     }
   };
 

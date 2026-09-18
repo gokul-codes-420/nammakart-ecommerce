@@ -19,6 +19,16 @@ const categories = [
     ) 
   },
   { 
+    name: "Under ₹500", 
+    isSpecial: true,
+    paths: (
+      <>
+        <rect x="4" y="4" width="16" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" strokeWidth="1.5" />
+        <path d="M12 7v10M15 9h-4.5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4H9" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" />
+      </>
+    ) 
+  },
+  { 
     name: "Fashion", 
     paths: (
       <>

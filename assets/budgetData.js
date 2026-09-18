@@ -1,0 +1,200 @@
+export const budgetProducts = [
+  {
+    _id: "budget_p1",
+    name: "NammaKart ₹1 Super Flash Deal Coupon Card",
+    description: "Special ₹1 flash sale coupon redeemable on all orders across NammaKart.",
+    price: 199,
+    offerPrice: 1,
+    rating: 5.0,
+    ratingCount: 1540,
+    image: ["https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p2",
+    name: "Heavy Duty Stainless Steel Keychain Ring",
+    description: "Durable rust-free metal keychain clip for house, bike & car keys.",
+    price: 99,
+    offerPrice: 19,
+    rating: 4.6,
+    ratingCount: 890,
+    image: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p3",
+    name: "Type-C Cable Saver Protectors (Pack of 4)",
+    description: "Spiral silicone cable wire protectors preventing bending and breakage.",
+    price: 199,
+    offerPrice: 49,
+    rating: 4.5,
+    ratingCount: 1240,
+    image: ["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p4",
+    name: "Stainless Steel Fine Mesh Tea Strainer Infuser",
+    description: "Rustproof fine wire mesh spoon filter for brewing loose leaf tea.",
+    price: 299,
+    offerPrice: 89,
+    rating: 4.7,
+    ratingCount: 650,
+    image: ["https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p5",
+    name: "Multipurpose Microfiber Cleaning Cloths (Set of 3)",
+    description: "Ultra soft lint-free microfiber towels for kitchen, glass & car care.",
+    price: 399,
+    offerPrice: 129,
+    rating: 4.8,
+    ratingCount: 920,
+    image: ["https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p6",
+    name: "Waterproof Mobile Cover Pouch with Lanyard",
+    description: "Touch sensitive underwater pouch for smartphones during rainy seasons & pool.",
+    price: 499,
+    offerPrice: 149,
+    rating: 4.6,
+    ratingCount: 780,
+    image: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p7",
+    name: "Mini Non-Stick Single Egg Frying Skillet",
+    description: "Compact pan ideal for frying single eggs, pancakes, and quick breakfast.",
+    price: 499,
+    offerPrice: 179,
+    rating: 4.4,
+    ratingCount: 430,
+    image: ["https://images.unsplash.com/photo-1528712306091-ed0763094c98?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p8",
+    name: "Cello Infuser Fruit Detox Water Bottle 800ml",
+    description: "BPA free plastic water bottle with removable fruit filter rod.",
+    price: 499,
+    offerPrice: 199,
+    rating: 4.5,
+    ratingCount: 510,
+    image: ["https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p9",
+    name: "Wireless Ergonomic 2.4GHz USB Computer Mouse",
+    description: "Smooth tracking optical mouse with power saving auto-sleep feature.",
+    price: 599,
+    offerPrice: 229,
+    rating: 4.6,
+    ratingCount: 1100,
+    image: ["https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p10",
+    name: "Classic Solid Charcoal Black Cotton Tee",
+    description: "100% breathable pure cotton round neck t-shirt for daily comfort.",
+    price: 699,
+    offerPrice: 249,
+    rating: 4.5,
+    ratingCount: 890,
+    image: ["https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p11",
+    name: "Minimalist Slim Tech College Backpack",
+    description: "Ultra-lightweight sleek bag suitable for college students & daily commute.",
+    price: 999,
+    offerPrice: 299,
+    rating: 4.4,
+    ratingCount: 650,
+    image: ["https://images.unsplash.com/photo-1509762774605-f07235a08f1f?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p12",
+    name: "Stainless Steel Vacuum Thermal Flask 500ml",
+    description: "Double wall vacuum insulation keeping drinks hot or cold for 12 hours.",
+    price: 799,
+    offerPrice: 349,
+    rating: 4.7,
+    ratingCount: 710,
+    image: ["https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p13",
+    name: "Comraded Vintage Graphic Printed Crew Tee",
+    description: "Soft bio-washed crewneck t-shirt with retro typography print.",
+    price: 899,
+    offerPrice: 379,
+    rating: 4.6,
+    ratingCount: 420,
+    image: ["https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p14",
+    name: "Cello Flip-Top Hot & Cold Flask 750ml",
+    description: "Sleek stainless steel hot & cold water flask with easy flip lid.",
+    price: 899,
+    offerPrice: 399,
+    rating: 4.4,
+    ratingCount: 560,
+    image: ["https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p15",
+    name: "High Bass Stereo In-Ear Wired Headphones",
+    description: "3.5mm jack earphones with noise isolation & built-in microphone.",
+    price: 999,
+    offerPrice: 429,
+    rating: 4.5,
+    ratingCount: 1350,
+    image: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p16",
+    name: "Bluetooth Wireless Earbuds with Charging Case",
+    description: "TWS stereo earbuds with touch control and 20h total playback time.",
+    price: 1299,
+    offerPrice: 449,
+    rating: 4.6,
+    ratingCount: 1980,
+    image: ["https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p17",
+    name: "Milton Royal Hot Pot Casserole 2500ml",
+    description: "Thermal insulated casserole hotpot keeping chapattis & rice hot.",
+    price: 999,
+    offerPrice: 449,
+    rating: 4.7,
+    ratingCount: 520,
+    image: ["https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  },
+  {
+    _id: "budget_p18",
+    name: "Executive Anti-Theft Laptop Backpack 15.6\"",
+    description: "Water-resistant tech backpack with secret pocket & USB charging port.",
+    price: 1499,
+    offerPrice: 499,
+    rating: 4.8,
+    ratingCount: 840,
+    image: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80"],
+    category: "Under ₹500"
+  }
+];

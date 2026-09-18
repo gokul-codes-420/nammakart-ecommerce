@@ -72,6 +72,13 @@ const Navbar = () => {
              </svg>
              Travel
           </button>
+          <button 
+            onClick={() => router.push('/category/Under%20%E2%82%B9500')} 
+            className="flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold px-2.5 py-1 rounded border border-blue-200 transition text-xs"
+          >
+            <span className="font-bold">₹1 - ₹500 Store</span>
+            <span className="bg-blue-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold">DEALS</span>
+          </button>
         </div>
 
         {/* Location selector */}
